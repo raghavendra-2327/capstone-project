@@ -1,48 +1,42 @@
 @import "tailwindcss";
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   BOOK WORM — Design Token System
-   ───────────────────────────────────────────────────────────────────────────
-   All UI colours are expressed as CSS custom properties.
-   Two themes: [data-theme="dark"] (default) and [data-theme="light"].
-   Custom utility classes are wrapped in @layer utilities so they take
-   precedence over Tailwind's built-in utilities of the same name.
-   ═══════════════════════════════════════════════════════════════════════════ */
+/* BOOK WORM - Design Tokens. All UI colours are CSS custom properties.
+   Two themes: [data-theme="dark"] (default) and [data-theme="light"]. */
 
-/* ── Dark theme (default) ─────────────────────────────────────────────────── */
+/* Dark theme (default) */
 :root,
 [data-theme="dark"] {
   /* Page backgrounds */
-  --bw-bg-base:       #111318;
-  --bw-bg-surface:    #1a1d23;
-  --bw-bg-elevated:   #1f2330;
-  --bw-bg-subtle:     #252932;
-  --bw-bg-hover:      #2a2f3c;
-  --bw-bg-active:     #2f3545;
+  --bw-bg-base:       #0f1020;
+  --bw-bg-surface:    #171932;
+  --bw-bg-elevated:   #1d2040;
+  --bw-bg-subtle:     #24284a;
+  --bw-bg-hover:      #2c315a;
+  --bw-bg-active:     #353b6a;
 
   /* Borders */
-  --bw-border:        #2e3340;
-  --bw-border-subtle: #222630;
-  --bw-border-focus:  #4493f8;
+  --bw-border:        #2f3460;
+  --bw-border-subtle: #252a52;
+  --bw-border-focus:  #8b8cf8;
 
   /* Text */
-  --bw-text-primary:  #e6edf3;
-  --bw-text-secondary:#8b949e;
-  --bw-text-muted:    #5a6270;
+  --bw-text-primary:  #eceefb;
+  --bw-text-secondary:#a4a9cf;
+  --bw-text-muted:    #6c729e;
   --bw-text-inverse:  #ffffff;
 
-  /* Brand accent — blue */
-  --bw-accent:        #4493f8;
-  --bw-accent-hover:  #5ba3f5;
-  --bw-accent-subtle: rgba(68,147,248,0.10);
-  --bw-accent-border: rgba(68,147,248,0.35);
+  /* Brand accent - indigo */
+  --bw-accent:        #8b8cf8;
+  --bw-accent-hover:  #a3a4fa;
+  --bw-accent-subtle: rgba(139,140,248,0.12);
+  --bw-accent-border: rgba(139,140,248,0.38);
 
-  /* CTA — amber (Add to Cart) */
+  /* CTA - amber (Add to Cart) */
   --bw-cta:           #f5a623;
   --bw-cta-hover:     #f7b84b;
   --bw-cta-text:      #0d1117;
 
-  /* Action — orange (Buy Now / logo) */
+  /* Action - orange (Buy Now / logo) */
   --bw-action:        #e05c3a;
   --bw-action-hover:  #e87055;
 
@@ -61,11 +55,11 @@
   --bw-warning-subtle:rgba(245,197,24,0.10);
 
   /* Navbar */
-  --bw-nav-bg:        #0e1015;
-  --bw-nav-border:    #1e2230;
+  --bw-nav-bg:        #0b0c1a;
+  --bw-nav-border:    #232850;
 
   /* Sidebar */
-  --bw-sidebar-bg:    #111318;
+  --bw-sidebar-bg:    #0f1020;
 
   /* Shadow */
   --bw-shadow-sm: 0 1px 3px rgba(0,0,0,.5),  0 1px 2px rgba(0,0,0,.4);
@@ -73,32 +67,32 @@
   --bw-shadow-lg: 0 10px 28px rgba(0,0,0,.65),0 4px 10px rgba(0,0,0,.45);
 }
 
-/* ── Light theme ──────────────────────────────────────────────────────────── */
+/* Light theme */
 [data-theme="light"] {
   /* Page backgrounds */
-  --bw-bg-base:       #f0f2f5;
+  --bw-bg-base:       #f5f4fb;
   --bw-bg-surface:    #ffffff;
   --bw-bg-elevated:   #ffffff;
-  --bw-bg-subtle:     #e8eaed;
-  --bw-bg-hover:      #dde0e6;
-  --bw-bg-active:     #d0d5e0;
+  --bw-bg-subtle:     #ecebf7;
+  --bw-bg-hover:      #e2e0f2;
+  --bw-bg-active:     #d5d3ec;
 
   /* Borders */
-  --bw-border:        #c8cdd8;
-  --bw-border-subtle: #dde0e6;
-  --bw-border-focus:  #0969da;
+  --bw-border:        #d9d7ec;
+  --bw-border-subtle: #e6e4f3;
+  --bw-border-focus:  #4f46e5;
 
   /* Text */
-  --bw-text-primary:  #1a1d23;
-  --bw-text-secondary:#50566a;
-  --bw-text-muted:    #8a90a0;
+  --bw-text-primary:  #1c1b3a;
+  --bw-text-secondary:#555a80;
+  --bw-text-muted:    #8f93b3;
   --bw-text-inverse:  #ffffff;
 
   /* Brand accent */
-  --bw-accent:        #0969da;
-  --bw-accent-hover:  #0757ba;
-  --bw-accent-subtle: rgba(9,105,218,0.08);
-  --bw-accent-border: rgba(9,105,218,0.3);
+  --bw-accent:        #4f46e5;
+  --bw-accent-hover:  #4338ca;
+  --bw-accent-subtle: rgba(79,70,229,0.08);
+  --bw-accent-border: rgba(79,70,229,0.30);
 
   /* CTA */
   --bw-cta:           #d97706;
@@ -125,10 +119,10 @@
 
   /* Navbar */
   --bw-nav-bg:        #ffffff;
-  --bw-nav-border:    #d0d7de;
+  --bw-nav-border:    #e0def0;
 
   /* Sidebar */
-  --bw-sidebar-bg:    #e8eaed;
+  --bw-sidebar-bg:    #efedf9;
 
   /* Shadow */
   --bw-shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
@@ -136,7 +130,7 @@
   --bw-shadow-lg: 0 10px 28px rgba(0,0,0,.12), 0 4px 10px rgba(0,0,0,.08);
 }
 
-/* ── Global base styles ───────────────────────────────────────────────────── */
+/* Global base styles */
 
 *,
 *::before,
@@ -156,7 +150,7 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* ── Semantic utility classes (in @layer utilities to win over Tailwind built-ins) ── */
+/* Semantic utility classes (in @layer utilities to win over Tailwind built-ins) */
 @layer utilities {
 
   /* bg */
@@ -198,7 +192,7 @@ body {
 
 }
 
-/* ── Component classes in @layer components so Tailwind utilities always win ── */
+/* Component classes in @layer components so Tailwind utilities always win */
 @layer components {
 
   /* Input / select base */
@@ -206,7 +200,7 @@ body {
     background-color: var(--bw-bg-subtle);
     color: var(--bw-text-primary);
     border: 1px solid var(--bw-border);
-    border-radius: 0;
+    border-radius: 0.625rem;
     padding: 0.5rem 0.75rem;
     font-size: 0.875rem;
     width: 100%;
@@ -214,15 +208,15 @@ body {
     outline: none;
   }
   .bw-input::placeholder { color: var(--bw-text-muted); }
-  .bw-input:focus        { border-color: var(--bw-border-focus); }
+  .bw-input:focus        { border-color: var(--bw-border-focus); box-shadow: 0 0 0 3px var(--bw-accent-subtle); }
   .bw-input:disabled     { opacity: 0.5; cursor: not-allowed; }
 
-  /* Solid button — filled accent, primary action */
+  /* Solid button - filled accent, primary action */
   .bw-btn-primary {
     background-color: var(--bw-accent);
     color: var(--bw-text-inverse);
     border: 1px solid var(--bw-accent);
-    border-radius: 0;
+    border-radius: 0.625rem;
     padding: 0.625rem 1.25rem;
     font-size: 0.875rem;
     font-weight: 600;
@@ -230,17 +224,17 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
   }
-  .bw-btn-primary:hover    { background-color: var(--bw-accent-hover); border-color: var(--bw-accent-hover); }
+  .bw-btn-primary:hover    { background-color: var(--bw-accent-hover); border-color: var(--bw-accent-hover); transform: translateY(-1px); box-shadow: var(--bw-shadow-md); }
   .bw-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
 
-  /* Outline button — transparent with border, secondary action */
+  /* Outline button - transparent with border, secondary action */
   .bw-btn-outline {
     background: transparent;
     color: var(--bw-accent);
     border: 1px solid var(--bw-accent);
-    border-radius: 0;
+    border-radius: 0.625rem;
     padding: 0.625rem 1.25rem;
     font-size: 0.875rem;
     font-weight: 600;
@@ -257,20 +251,20 @@ body {
   .bw-card {
     background-color: var(--bw-bg-surface);
     border: 1px solid var(--bw-border);
-    border-radius: 0;
+    border-radius: 0.625rem;
     box-shadow: var(--bw-shadow-sm);
     transition: background-color 0.2s ease, border-color 0.2s ease;
   }
 
 }
 
-/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+/* Scrollbar */
 ::-webkit-scrollbar              { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track        { background: transparent; }
-::-webkit-scrollbar-thumb        { background: var(--bw-border); border-radius: 0; }
+::-webkit-scrollbar-thumb        { background: var(--bw-border); border-radius: 0.625rem; }
 ::-webkit-scrollbar-thumb:hover  { background: var(--bw-text-muted); }
 
-/* ── Theme transition ─────────────────────────────────────────────────────── */
+/* Theme transition */
 .theme-transition,
 .theme-transition * {
   transition:

@@ -11,62 +11,74 @@ interface BookCardProps {
 export default function BookCard({ book, onClick }: BookCardProps) {
   const { addToCart } = useCart();
 
+  const discount = book.originalPrice
+    ? Math.round(((book.originalPrice - book.price) / book.originalPrice) * 100)
+    : 0;
+
   return (
     <div
-      className="group flex flex-col cursor-pointer overflow-hidden transition-colors theme-transition"
+      className="group relative flex flex-col cursor-pointer overflow-hidden rounded-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[var(--bw-accent)] hover:shadow-[var(--bw-shadow-lg)]"
       onClick={() => onClick?.(book)}
       style={{
         background: 'var(--bw-bg-surface)',
         border: '1px solid var(--bw-border)',
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = 'var(--bw-accent)';
-        e.currentTarget.style.background = 'var(--bw-bg-hover)';
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = 'var(--bw-border)';
-        e.currentTarget.style.background = 'var(--bw-bg-surface)';
+        boxShadow: 'var(--bw-shadow-sm)',
       }}
     >
-      {/* Cover — fixed height, compact */}
+      {/* Cover */}
       <div
-        className="w-full h-44 flex flex-col items-center justify-center p-3 text-center"
-        style={{ backgroundColor: book.coverColor, color: book.coverTextColor }}
+        className="relative w-full h-48 flex flex-col items-center justify-center px-4 py-5 text-center overflow-hidden"
+        style={{
+          backgroundColor: book.coverColor,
+          color: book.coverTextColor,
+          backgroundImage:
+            'linear-gradient(90deg, rgba(0,0,0,0.28) 0, rgba(0,0,0,0.08) 6px, rgba(255,255,255,0.10) 8px, transparent 14px), linear-gradient(180deg, rgba(255,255,255,0.08), rgba(0,0,0,0.18))',
+        }}
       >
-        <p className="font-bold text-xs leading-tight uppercase tracking-wide line-clamp-3">
+        <p className="font-bold text-xs leading-snug uppercase tracking-widest line-clamp-3 transition-transform duration-300 group-hover:scale-105">
           {book.title}
         </p>
         <div
-          className="w-8 h-px my-2 opacity-40"
+          className="w-10 h-0.5 rounded-full my-2.5 opacity-50"
           style={{ backgroundColor: book.coverTextColor }}
         />
-        <p className="text-[10px] opacity-75">{book.author}</p>
+        <p className="text-[10px] italic opacity-80">{book.author}</p>
+
+        {discount > 0 && (
+          <span
+            className="absolute top-2.5 right-2.5 rounded-full px-2 py-0.5 text-[10px] font-bold shadow-md"
+            style={{ background: 'var(--bw-action)', color: 'var(--bw-text-inverse)' }}
+          >
+            {discount}% OFF
+          </span>
+        )}
       </div>
 
       {/* Info */}
-      <div className="flex flex-col flex-1 p-3 gap-1">
+      <div className="flex flex-col flex-1 p-3.5 gap-1.5">
         <h3
-          className="text-sm font-semibold leading-tight line-clamp-2 group-hover:text-accent transition-colors"
+          className="text-sm font-semibold leading-snug line-clamp-2 transition-colors duration-200 group-hover:text-accent"
           style={{ color: 'var(--bw-text-primary)' }}
         >
           {book.title}
         </h3>
-        <p className="text-xs" style={{ color: 'var(--bw-accent)' }}>
-          by {book.author}
+        <p className="text-xs font-medium" style={{ color: 'var(--bw-text-secondary)' }}>
+          by <span style={{ color: 'var(--bw-accent)' }}>{book.author}</span>
         </p>
 
         {book.rating && (
           <StarRating rating={book.rating} count={book.ratingCount} size="sm" />
         )}
 
-        <div className="flex flex-wrap gap-1 mt-0.5">
+        <div className="flex flex-wrap gap-1.5 mt-0.5">
           {book.genres.slice(0, 2).map((g) => (
             <span
               key={g}
-              className="text-[10px] px-1.5 py-0.5"
+              className="text-[10px] font-medium rounded-full px-2 py-0.5"
               style={{
-                background: 'var(--bw-bg-subtle)',
-                color: 'var(--bw-text-secondary)',
+                background: 'var(--bw-accent-subtle)',
+                border: '1px solid var(--bw-accent-border)',
+                color: 'var(--bw-accent)',
               }}
             >
               {g}
@@ -76,22 +88,17 @@ export default function BookCard({ book, onClick }: BookCardProps) {
 
         {/* Price row — pinned to bottom */}
         <div
-          className="flex items-center justify-between mt-auto pt-2.5"
+          className="flex items-center justify-between mt-auto pt-3"
           style={{ borderTop: '1px solid var(--bw-border-subtle)' }}
         >
           <div className="flex items-baseline gap-1.5">
-            <span className="font-bold text-sm" style={{ color: 'var(--bw-text-primary)' }}>
+            <span className="font-bold text-base" style={{ color: 'var(--bw-text-primary)' }}>
               ₹{book.price}
             </span>
             {book.originalPrice && (
-              <>
-                <span className="text-xs line-through" style={{ color: 'var(--bw-text-muted)' }}>
-                  ₹{book.originalPrice}
-                </span>
-                <span className="text-[10px] font-semibold" style={{ color: 'var(--bw-success)' }}>
-                  {Math.round(((book.originalPrice - book.price) / book.originalPrice) * 100)}% off
-                </span>
-              </>
+              <span className="text-xs line-through" style={{ color: 'var(--bw-text-muted)' }}>
+                ₹{book.originalPrice}
+              </span>
             )}
           </div>
 
@@ -99,25 +106,15 @@ export default function BookCard({ book, onClick }: BookCardProps) {
           <button
             onClick={(e) => { e.stopPropagation(); addToCart(book); }}
             title="Add to cart"
-            className="flex items-center justify-center transition-colors shrink-0"
+            aria-label="Add to cart"
+            className="flex items-center justify-center rounded-full shrink-0 w-8 h-8 transition-all duration-200 hover:scale-110 active:scale-95 hover:brightness-110"
             style={{
-              width: 28,
-              height: 28,
-              background: 'var(--bw-accent-subtle)',
-              border: '1px solid var(--bw-accent-border)',
-              color: 'var(--bw-accent)',
-            }}
-            onMouseEnter={(e) => {
-              e.stopPropagation();
-              e.currentTarget.style.background = 'var(--bw-accent)';
-              e.currentTarget.style.color = 'var(--bw-text-inverse)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'var(--bw-accent-subtle)';
-              e.currentTarget.style.color = 'var(--bw-accent)';
+              background: 'var(--bw-cta)',
+              color: 'var(--bw-cta-text)',
+              boxShadow: 'var(--bw-shadow-sm)',
             }}
           >
-            <ShoppingCart className="w-3.5 h-3.5" />
+            <ShoppingCart className="w-4 h-4" />
           </button>
         </div>
 
