@@ -241,12 +241,28 @@ export default function HomePage() {
 
               {/* 4 — Order-based recommendations (authenticated users only) */}
               {isAuthenticated && !hasSearch && (
-                <div className="px-4 mt-2 mb-6" style={{ borderTop: '1px solid var(--bw-border)' }}>
-                  <div className="flex items-center gap-2 mt-5 mb-3">
-                    <Sparkles className="w-4 h-4" style={{ color: 'var(--bw-accent)' }} />
-                    <h2 className="font-bold text-base" style={{ color: 'var(--bw-text-primary)' }}>
-                      Recommended Based on Your Orders
-                    </h2>
+                <div
+                  className="mx-4 mt-4 mb-6 p-5 rounded-2xl"
+                  style={{
+                    background: 'linear-gradient(135deg, var(--bw-accent-subtle), transparent 60%)',
+                    border: '1px solid var(--bw-accent-border)',
+                  }}
+                >
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <span
+                      className="flex items-center justify-center w-8 h-8 rounded-full"
+                      style={{ background: 'var(--bw-accent)', color: 'var(--bw-text-inverse)' }}
+                    >
+                      <Sparkles className="w-4 h-4" />
+                    </span>
+                    <div>
+                      <h2 className="font-bold text-base leading-tight" style={{ color: 'var(--bw-text-primary)' }}>
+                        Recommended Based on Your Orders
+                      </h2>
+                      <p className="text-xs" style={{ color: 'var(--bw-text-secondary)' }}>
+                        Picked from genres you've enjoyed before
+                      </p>
+                    </div>
                   </div>
                   <RecommendedFromHistory layout="row" />
                 </div>
