@@ -3,11 +3,28 @@ import { Minus, Plus, Trash2, Tag, ChevronRight, ShoppingCart, LogIn, UserPlus }
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import { useOrders } from '../context/OrdersContext';
 import { categories } from '../data/books';
 import PaymentModal from '../components/PaymentModal';
 import OrderConfirmationModal from '../components/OrderConfirmationModal';
 import RecommendedFromHistory from '../components/RecommendedFromHistory';
 import type { Address, CartItem } from '../types';
+
+type AddressErrors = Partial<Record<keyof Address, string>>;
+
+function validateAddress(a: Address): AddressErrors {
+  const e: AddressErrors = {};
+  if (!a.firstName.trim()) e.firstName = 'First name is required.';
+  if (!a.lastName.trim()) e.lastName = 'Last name is required.';
+  if (!a.addressLine1.trim()) e.addressLine1 = 'Address is required.';
+  if (!a.email.trim()) e.email = 'Email is required.';
+  else if (!/^\S+@\S+\.\S+$/.test(a.email)) e.email = 'Enter a valid email.';
+  if (!a.city.trim()) e.city = 'City is required.';
+  if (!a.state.trim()) e.state = 'State is required.';
+  if (!/^\d{6}$/.test(a.pin)) e.pin = 'Enter a 6-digit PIN.';
+  if (!/^\d{10}$/.test(a.phone)) e.phone = 'Enter a 10-digit phone number.';
+  return e;
+}
 
 const TAX_RATE = 0.12;
 const DELIVERY_THRESHOLD = 500;
@@ -93,13 +110,17 @@ function CartItemRow({ item }: { item: CartItem }) {
 }
 
 function AddressForm({
-  useSaved, setUseSaved, addr, setAddr,
+  useSaved, setUseSaved, addr, setAddr, errors,
 }: {
   useSaved: boolean;
   setUseSaved: (v: boolean) => void;
   addr: Address;
   setAddr: (a: Address) => void;
+  errors: AddressErrors;
 }) {
+  const errorText = (key: keyof Address) =>
+    errors[key] ? <p className="text-danger text-xs mt-1" role="alert">{errors[key]}</p> : null;
+
   const field = (
     label: string,
     key: keyof Address,
@@ -115,8 +136,11 @@ function AddressForm({
         disabled={useSaved}
         value={addr[key]}
         onChange={(e) => setAddr({ ...addr, [key]: e.target.value })}
+        aria-invalid={!!errors[key]}
         className="bw-input"
+        style={errors[key] ? { borderColor: 'var(--bw-danger)' } : undefined}
       />
+      {errorText(key)}
     </div>
   );
 
@@ -152,10 +176,13 @@ function AddressForm({
               placeholder="12345567890"
               disabled={useSaved}
               value={addr.phone}
-              onChange={(e) => setAddr({ ...addr, phone: e.target.value })}
+              onChange={(e) => setAddr({ ...addr, phone: e.target.value.replace(/\D/g, '').slice(0, 10) })}
+              aria-invalid={!!errors.phone}
               className="bw-input"
+              style={errors.phone ? { borderColor: 'var(--bw-danger)' } : undefined}
             />
           </div>
+          {errorText('phone')}
         </div>
         {field('State', 'state', 'State', '')}
         <div>
@@ -310,6 +337,7 @@ function OrderSummaryPanel({
 export default function CartPage() {
   const { items, subtotal, totalItems, clearCart } = useCart();
   const { isAuthenticated } = useAuth();
+  const { addOrder } = useOrders();
   const navigate = useNavigate();
 
   const [useSaved, setUseSaved] = useState(false);
@@ -323,7 +351,8 @@ export default function CartPage() {
   const [showPayment, setShowPayment] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
   const [purchasedItems, setPurchasedItems] = useState<CartItem[]>([]);
-  const [orderId] = useState(() => `ORD-${Date.now().toString().slice(-5)}`);
+  const [orderId, setOrderId] = useState('');
+  const [addrErrors, setAddrErrors] = useState<AddressErrors>({});
 
   const effectiveAddr = useSaved ? SAVED_ADDRESS : addr;
 
@@ -343,10 +372,23 @@ export default function CartPage() {
       navigate('/login', { state: { from: '/cart', reason: 'checkout' } });
       return;
     }
+    const errs = validateAddress(effectiveAddr);
+    setAddrErrors(errs);
+    if (Object.keys(errs).length > 0) return;
     setShowPayment(true);
   };
 
   const handlePaymentComplete = () => {
+    const id = `ORD-${Date.now().toString().slice(-5)}`;
+    setOrderId(id);
+    addOrder({
+      id,
+      date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+      status: 'Processing',
+      placedAt: Date.now(),
+      total: payableAmount,
+      items: items.map((i) => ({ book: i.book, quantity: i.quantity, priceAtPurchase: i.book.price })),
+    });
     setPurchasedItems([...items]);
     clearCart();
     setShowPayment(false);
@@ -412,7 +454,7 @@ export default function CartPage() {
                   Sign in to complete your purchase
                 </p>
                 <p className="text-xs mt-0.5" style={{ color: 'var(--bw-text-secondary)' }}>
-                  You can browse and add books to your cart freely, but a Book Worm account is required to check out.
+                  You can browse and add books to your cart freely, but a Bookly account is required to check out.
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
@@ -454,6 +496,7 @@ export default function CartPage() {
                   }}
                   addr={effectiveAddr}
                   setAddr={setAddr}
+                  errors={addrErrors}
                 />
               )}
             </div>

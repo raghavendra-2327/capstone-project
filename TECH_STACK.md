@@ -1,6 +1,6 @@
-# Technology Stack - Book Worm
+# Technology Stack - Bookly
 
-This document lists the technologies, libraries and tools used in the Book Worm front-end project (package name: `front-end`).
+This document lists the technologies, libraries and tools used in the Bookly front-end project (package name: `front-end`).
 
 ## At a glance
 
@@ -82,7 +82,7 @@ No external state library is used. State is handled with the React Context API, 
 ## Project structure
 
 ```
-book-worm/
+Bookly/
 ├── index.html
 ├── vite.config.ts
 ├── tsconfig*.json

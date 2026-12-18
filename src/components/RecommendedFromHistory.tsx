@@ -1,7 +1,8 @@
 import { ShoppingCart } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
-import { allBooks, sampleOrders } from '../data/books';
+import { allBooks } from '../data/books';
+import { useOrders } from '../context/OrdersContext';
 import type { Book } from '../types';
 import StarRating from './StarRating';
 
@@ -16,10 +17,12 @@ const spineShade =
 export default function RecommendedFromHistory({ layout = 'col' }: RecommendedFromHistoryProps) {
   const navigate = useNavigate();
   const { addToCart } = useCart();
+  const { orders } = useOrders();
 
-  const orderedIds = new Set(sampleOrders.flatMap((o) => o.items.map((i) => i.book.id)));
+  const active = orders.filter((o) => o.status !== 'Cancelled');
+  const orderedIds = new Set(active.flatMap((o) => o.items.map((i) => i.book.id)));
   const orderedGenres = new Set(
-    sampleOrders.flatMap((o) => o.items.flatMap((i) => i.book.genres))
+    active.flatMap((o) => o.items.flatMap((i) => i.book.genres))
   );
 
   const recs: Book[] = allBooks

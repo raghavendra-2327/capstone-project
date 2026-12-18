@@ -25,6 +25,34 @@ export default function PaymentModal({ payableAmount, giftPointsApplied, onPay, 
   const [upiId, setUpiId] = useState('');
   const [wallet, setWallet] = useState('Paytm');
   const [paying, setPaying] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const validate = (): Record<string, string> => {
+    const e: Record<string, string> = {};
+    if (method === 'credit-card' || method === 'debit-card') {
+      if (cardNumber.replace(/\D/g, '').length !== 16) e.cardNumber = 'Enter a 16-digit card number.';
+      if (!nameOnCard.trim()) e.nameOnCard = 'Name on card is required.';
+      if (cvv.length < 3) e.cvv = 'Enter a valid CVV.';
+      const m = /^(\d{2})\/(\d{4})$/.exec(expiry);
+      if (!m) e.expiry = 'Use MM/YYYY.';
+      else {
+        const month = Number(m[1]);
+        const year = Number(m[2]);
+        const now = new Date();
+        if (month < 1 || month > 12 || year < now.getFullYear() ||
+            (year === now.getFullYear() && month < now.getMonth() + 1)) {
+          e.expiry = 'Card has expired or date is invalid.';
+        }
+      }
+    } else if (method === 'upi') {
+      if (!/^[\w.-]{2,}@[a-zA-Z]{2,}$/.test(upiId.trim())) e.upiId = 'Enter a valid UPI ID (name@bank).';
+    }
+    return e;
+  };
+
+  const errorText = (key: string) =>
+    errors[key] ? <p className="text-xs mt-1" role="alert" style={{ color: 'var(--bw-danger)' }}>{errors[key]}</p> : null;
+  const errorStyle = (key: string) => (errors[key] ? { borderColor: 'var(--bw-danger)' } : undefined);
 
   const formatCard = (val: string) =>
     val.replace(/\D/g, '').slice(0, 16).replace(/(.{4})/g, '$1-').replace(/-$/, '');
@@ -35,6 +63,9 @@ export default function PaymentModal({ payableAmount, giftPointsApplied, onPay, 
   };
 
   const handlePay = () => {
+    const e = validate();
+    setErrors(e);
+    if (Object.keys(e).length > 0) return;
     setPaying(true);
     setTimeout(() => { setPaying(false); onPay(); }, 1400);
   };
@@ -69,7 +100,7 @@ export default function PaymentModal({ payableAmount, giftPointsApplied, onPay, 
             {tabs.map((t) => (
               <button
                 key={t.id}
-                onClick={() => setMethod(t.id)}
+                onClick={() => { setMethod(t.id); setErrors({}); }}
                 className="w-full text-left px-4 py-3 text-sm transition-colors border-l-2"
                 style={{
                   borderLeftColor: method === t.id ? 'var(--bw-accent)' : 'transparent',
@@ -90,22 +121,30 @@ export default function PaymentModal({ payableAmount, giftPointsApplied, onPay, 
                 <div className="col-span-2">
                   <label className="text-xs mb-1 block" style={{ color: 'var(--bw-text-secondary)' }}>Card Number</label>
                   <input type="text" placeholder="XXXX-XXXX-XXXX-XXXX" value={cardNumber}
-                    onChange={(e) => setCardNumber(formatCard(e.target.value))} className="bw-input" />
+                    onChange={(e) => setCardNumber(formatCard(e.target.value))} className="bw-input"
+                    aria-invalid={!!errors.cardNumber} style={errorStyle('cardNumber')} />
+                  {errorText('cardNumber')}
                 </div>
                 <div>
                   <label className="text-xs mb-1 block" style={{ color: 'var(--bw-text-secondary)' }}>Name on Card</label>
                   <input type="text" placeholder="Full Name" value={nameOnCard}
-                    onChange={(e) => setNameOnCard(e.target.value)} className="bw-input" />
+                    onChange={(e) => setNameOnCard(e.target.value)} className="bw-input"
+                    aria-invalid={!!errors.nameOnCard} style={errorStyle('nameOnCard')} />
+                  {errorText('nameOnCard')}
                 </div>
                 <div>
                   <label className="text-xs mb-1 block" style={{ color: 'var(--bw-text-secondary)' }}>CVV</label>
                   <input type="password" placeholder="•••" maxLength={4} value={cvv}
-                    onChange={(e) => setCvv(e.target.value.replace(/\D/g, '').slice(0, 4))} className="bw-input" />
+                    onChange={(e) => setCvv(e.target.value.replace(/\D/g, '').slice(0, 4))} className="bw-input"
+                    aria-invalid={!!errors.cvv} style={errorStyle('cvv')} />
+                  {errorText('cvv')}
                 </div>
                 <div>
                   <label className="text-xs mb-1 block" style={{ color: 'var(--bw-text-secondary)' }}>Date of Expiry</label>
                   <input type="text" placeholder="MM/YYYY" value={expiry}
-                    onChange={(e) => setExpiry(formatExpiry(e.target.value))} className="bw-input" />
+                    onChange={(e) => setExpiry(formatExpiry(e.target.value))} className="bw-input"
+                    aria-invalid={!!errors.expiry} style={errorStyle('expiry')} />
+                  {errorText('expiry')}
                 </div>
               </div>
             )}
@@ -115,7 +154,9 @@ export default function PaymentModal({ payableAmount, giftPointsApplied, onPay, 
                 <div>
                   <label className="text-xs mb-1 block" style={{ color: 'var(--bw-text-secondary)' }}>UPI ID</label>
                   <input type="text" placeholder="yourname@upi" value={upiId}
-                    onChange={(e) => setUpiId(e.target.value)} className="bw-input" />
+                    onChange={(e) => setUpiId(e.target.value)} className="bw-input"
+                    aria-invalid={!!errors.upiId} style={errorStyle('upiId')} />
+                  {errorText('upiId')}
                 </div>
                 <p className="text-xs" style={{ color: 'var(--bw-text-muted)' }}>You will receive a payment request on your UPI app.</p>
               </div>

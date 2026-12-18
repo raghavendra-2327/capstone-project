@@ -3,6 +3,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
+import { OrdersProvider } from './context/OrdersContext';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import LoginPage from './pages/LoginPage';
@@ -52,7 +53,9 @@ function App() {
         <AuthProvider>
           <CartProvider>
             <WishlistProvider>
-              <AppShell />
+              <OrdersProvider>
+                <AppShell />
+              </OrdersProvider>
             </WishlistProvider>
           </CartProvider>
         </AuthProvider>

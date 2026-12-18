@@ -1,8 +1,8 @@
-# About Book Worm
+# About Bookly
 
 ## What is it?
 
-**Book Worm** is an online bookstore web application. Visitors can browse a catalogue of books, search and filter it, add books to a cart, and check out. Registered members also get a wishlist, order history, an authors page and gift points.
+**Bookly** is an online bookstore web application. Visitors can browse a catalogue of books, search and filter it, add books to a cart, and check out. Registered members also get a wishlist, order history, an authors page and gift points.
 
 It is currently a **front-end only** project: there is no server or database. Book data is sample data bundled with the app, and accounts are stored in the browser. See [TECH_STACK.md](TECH_STACK.md) for the technologies used.
 

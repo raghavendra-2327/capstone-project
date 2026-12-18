@@ -37,7 +37,7 @@ export default function Navbar() {
       {/* Logo */}
       <Link to="/" className="flex items-center gap-2 font-bold text-lg shrink-0 mr-2 text-primary">
         <BookOpen className="w-5 h-5" style={{ color: 'var(--bw-cta)' }} />
-        <span className="hidden sm:inline" style={{ color: 'var(--bw-text-primary)' }}>Book Worm</span>
+        <span className="hidden sm:inline" style={{ color: 'var(--bw-text-primary)' }}>Bookly</span>
       </Link>
 
       <div className="hidden md:block w-px h-6" style={{ background: 'var(--bw-border)' }} />

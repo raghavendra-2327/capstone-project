@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShoppingCart, ChevronDown, ChevronUp, Package, CheckCircle, Truck, Clock, XCircle } from 'lucide-react';
-import { sampleOrders } from '../data/books';
 import type { Order, OrderItem } from '../types';
 import { useCart } from '../context/CartContext';
+import { useOrders } from '../context/OrdersContext';
 
 const statusConfig: Record<Order['status'], { icon: React.ReactNode; color: string; subtleVar: string; borderVar: string }> = {
   Delivered:  { icon: <CheckCircle className="w-4 h-4" />, color: 'var(--bw-success)',  subtleVar: 'var(--bw-success-subtle)',  borderVar: 'var(--bw-success-border)' },
@@ -42,9 +42,12 @@ function OrderItemRow({ item, onBuyAgain }: { item: OrderItem; onBuyAgain: () =>
 
 function OrderCard({ order }: { order: Order }) {
   const [expanded, setExpanded] = useState(false);
+  const [confirmingCancel, setConfirmingCancel] = useState(false);
   const navigate = useNavigate();
   const { addToCart } = useCart();
+  const { canCancel, cancelOrder } = useOrders();
   const cfg = statusConfig[order.status];
+  const cancellable = canCancel(order);
 
   return (
     <div className="overflow-hidden bw-card">
@@ -94,6 +97,36 @@ function OrderCard({ order }: { order: Order }) {
             <span className="text-sm" style={{ color: 'var(--bw-text-secondary)' }}>Order Total</span>
             <span className="font-bold text-base" style={{ color: 'var(--bw-text-primary)' }}>₹{order.total}</span>
           </div>
+          {cancellable && (
+            <div className="flex items-center justify-end gap-3 pt-3">
+              <span className="text-xs" style={{ color: 'var(--bw-text-muted)' }}>
+                Free cancellation within 48 hours of ordering
+              </span>
+              {confirmingCancel ? (
+                <>
+                  <button
+                    onClick={() => { cancelOrder(order.id); setConfirmingCancel(false); }}
+                    className="text-xs px-3 py-1.5 font-semibold"
+                    style={{ color: '#fff', background: 'var(--bw-danger)', border: '1px solid var(--bw-danger)' }}
+                  >
+                    Yes, cancel order
+                  </button>
+                  <button onClick={() => setConfirmingCancel(false)} className="text-xs px-3 py-1.5 bw-btn-outline">
+                    Keep order
+                  </button>
+                </>
+              ) : (
+                <button
+                  onClick={() => setConfirmingCancel(true)}
+                  className="flex items-center gap-1.5 text-xs px-3 py-1.5 font-semibold"
+                  style={{ color: 'var(--bw-danger)', background: 'var(--bw-danger-subtle)', border: '1px solid var(--bw-danger-border)' }}
+                >
+                  <XCircle className="w-3 h-3" />
+                  Cancel Order
+                </button>
+              )}
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -101,14 +134,15 @@ function OrderCard({ order }: { order: Order }) {
 }
 
 export default function OrderHistoryPage() {
+  const { orders } = useOrders();
   return (
     <div className="flex-1 overflow-y-auto bg-base px-4 py-6 theme-transition">
       <div className="mb-6">
         <h1 className="text-2xl font-bold" style={{ color: 'var(--bw-text-primary)' }}>My Orders</h1>
-        <p className="text-sm mt-1" style={{ color: 'var(--bw-text-secondary)' }}>{sampleOrders.length} orders in your history</p>
+        <p className="text-sm mt-1" style={{ color: 'var(--bw-text-secondary)' }}>{orders.length} orders in your history</p>
       </div>
       <div className="flex flex-col gap-4 max-w-3xl">
-        {sampleOrders.map((order) => <OrderCard key={order.id} order={order} />)}
+        {orders.map((order) => <OrderCard key={order.id} order={order} />)}
       </div>
     </div>
   );

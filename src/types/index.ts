@@ -52,6 +52,8 @@ export interface Order {
   items: OrderItem[];
   total: number;
   deliveredOn?: string;
+  /** Epoch ms when the order was placed in this app (absent for seeded history) */
+  placedAt?: number;
 }
 
 export interface Address {

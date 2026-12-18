@@ -269,7 +269,7 @@ export default function LoginPage() {
             <div className="w-10 h-10 flex items-center justify-center shadow-lg" style={{ backgroundColor: 'var(--bw-action)' }}>
               <BookOpen className="w-5 h-5" style={{ color: 'var(--bw-text-inverse)' }} />
             </div>
-            <span className="text-primary text-2xl font-bold tracking-tight">Book Worm</span>
+            <span className="text-primary text-2xl font-bold tracking-tight">Bookly</span>
           </Link>
           <p className="text-secondary text-sm">Your personal reading companion</p>
         </div>
@@ -334,7 +334,7 @@ export default function LoginPage() {
 
             {/* Terms note */}
             <p className="text-muted text-xs text-center mt-4 leading-relaxed">
-              By continuing, you agree to Book Worm's{' '}
+              By continuing, you agree to Bookly's{' '}
               <span className="text-secondary hover:underline cursor-pointer">Terms of Service</span>{' '}
               and{' '}
               <span className="text-secondary hover:underline cursor-pointer">Privacy Policy</span>.
